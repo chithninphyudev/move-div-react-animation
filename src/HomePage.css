@@ -1,0 +1,68 @@
+.item-list {
+    display: grid;
+    grid-template-columns: auto auto auto auto auto;
+    gap: 20px;
+    padding: 20px;
+}
+
+.item {
+    height: 100px;
+    background-color: aqua;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.bottom-bar {
+    padding: 20px;
+    background-color: burlywood;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.cart {
+    height: 100px;
+    width: 100px;
+    background-color: brown;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.flying-item {
+  position: absolute;
+  background-color: #3498db;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 9999;
+  animation: flyToCart 0.8s cubic-bezier(0.42, 0, 0.58, 1) forwards;
+}
+
+@keyframes flyToCart {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--target-x), var(--target-y)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.cart-count {
+  display: inline-block;
+}
